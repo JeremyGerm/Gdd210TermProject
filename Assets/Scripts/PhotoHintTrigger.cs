@@ -1,14 +1,13 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PhotoHintTrigger : MonoBehaviour
 {
-    public GameObject photoHintImage;
     private PhotoSpot activePhotoSpot;
-    [SerializeField] private float dotThreshold = 0.2f;
+    [SerializeField] private float dotThreshold = 0.1f-1;
     [SerializeField] private Transform cam;
     [SerializeField] private CameraToggle cameraToggle;
+    [SerializeField] private GameObject tablePhoto;
 
     private void Update()
     {
@@ -17,31 +16,40 @@ public class PhotoHintTrigger : MonoBehaviour
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
                 float dot = Vector3.Dot(cam.forward, (activePhotoSpot.Target - transform.position).normalized);
+
                 if (dot >= (1f - dotThreshold))
                 {
-                    Debug.Log("Photo Taken!");
+                    tablePhoto.SetActive(true);
                 }
             }
         }
 
         Collider[] hits = Physics.OverlapSphere(transform.position, 1f);
-        for(int i = 0; i < hits.Length; i++)
+
+        for (int i = 0; i < hits.Length; i++)
         {
             if (hits[i].TryGetComponent<PhotoSpot>(out PhotoSpot photoSpot))
             {
-                activePhotoSpot = photoSpot;
-                photoHintImage.SetActive(true);
+                if (activePhotoSpot != photoSpot)
+                {
+                    if (activePhotoSpot != null)
+                    {
+                        activePhotoSpot.photoHintImage.SetActive(false);
+                    }
+
+                    activePhotoSpot = photoSpot;
+                    activePhotoSpot.photoHintImage.SetActive(true);
+                }
+
                 return;
             }
         }
 
-        if(activePhotoSpot != null)
+        if (activePhotoSpot != null)
         {
+            activePhotoSpot.photoHintImage.SetActive(false);
             activePhotoSpot = null;
-            photoHintImage.SetActive(false);
         }
-
-       
     }
 
     private void OnDrawGizmos()
@@ -49,8 +57,8 @@ public class PhotoHintTrigger : MonoBehaviour
         if (activePhotoSpot != null)
         {
             float dot = Vector3.Dot(cam.forward, (activePhotoSpot.Target - transform.position).normalized);
-            //Debug.Log(dot);
-            if(dot >= (1f - dotThreshold))
+
+            if (dot >= (1f - dotThreshold))
             {
                 Gizmos.color = Color.green;
             }
@@ -58,7 +66,8 @@ public class PhotoHintTrigger : MonoBehaviour
             {
                 Gizmos.color = Color.red;
             }
-            Gizmos.DrawLine(transform.position + new Vector3(0,1,0), activePhotoSpot.Target);
+
+            Gizmos.DrawLine(transform.position + new Vector3(0, 1, 0), activePhotoSpot.Target);
         }
     }
 }

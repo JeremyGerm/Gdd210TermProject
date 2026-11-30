@@ -2,11 +2,13 @@ using UnityEngine;
 
 public class PhotoSpot : MonoBehaviour
 {
-    public Vector3 Target => target.position + offset;
+    public Vector3 Target => target.position + target.TransformDirection(offset);
+
+    public GameObject photoHintImage;
 
     [SerializeField] private Transform target;
 
-    [SerializeField] private Vector3 offset = new Vector3(0f, 1f, 0f);
+    [SerializeField] private Vector3 offset = new Vector3(-1f, 1f, 0f);
 
     private void OnDrawGizmosSelected()
     {
