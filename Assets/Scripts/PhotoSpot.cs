@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PhotoSpot : MonoBehaviour
 {
     public Vector3 Target => target.position + target.TransformDirection(offset);
 
-    public GameObject photoHintImage;
+    public Sprite photoHintImage; //actual photo
+    public Image image;
 
     [SerializeField] private Transform target;
 

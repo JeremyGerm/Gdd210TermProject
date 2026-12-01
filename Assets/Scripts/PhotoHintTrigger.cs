@@ -25,7 +25,7 @@ public class PhotoHintTrigger : MonoBehaviour
         }
 
         Collider[] hits = Physics.OverlapSphere(transform.position, 1f);
-
+        // find active photo spot
         for (int i = 0; i < hits.Length; i++)
         {
             if (hits[i].TryGetComponent<PhotoSpot>(out PhotoSpot photoSpot))
@@ -34,11 +34,12 @@ public class PhotoHintTrigger : MonoBehaviour
                 {
                     if (activePhotoSpot != null)
                     {
-                        activePhotoSpot.photoHintImage.SetActive(false);
-                    }
-
+                        activePhotoSpot.image.gameObject.SetActive(false);
+                    }       
                     activePhotoSpot = photoSpot;
-                    activePhotoSpot.photoHintImage.SetActive(true);
+                    activePhotoSpot.image.sprite = activePhotoSpot.photoHintImage;
+                    activePhotoSpot.image.gameObject.SetActive(true);
+                    Debug.Log("Active Photo Spot: " + photoSpot.name);
                 }
 
                 return;
@@ -47,7 +48,7 @@ public class PhotoHintTrigger : MonoBehaviour
 
         if (activePhotoSpot != null)
         {
-            activePhotoSpot.photoHintImage.SetActive(false);
+            activePhotoSpot.image.gameObject.SetActive(false);
             activePhotoSpot = null;
         }
     }
