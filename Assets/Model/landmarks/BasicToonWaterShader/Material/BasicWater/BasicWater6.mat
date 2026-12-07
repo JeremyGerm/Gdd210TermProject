@@ -111,7 +111,7 @@ Material:
     - _FoamAmount: 1
     - _FoamBubbleScale: 5
     - _FoamBubbleSpeed: 0.2
-    - _FoamCutoff: 0.061
+    - _FoamCutoff: 0.774
     - _FoamEdgeBlend: 1
     - _FoamLineWidth: 0.1
     - _FoamNoiseScale: 0.2
@@ -150,7 +150,7 @@ Material:
     - _SrcBlend: 1
     - _Steps: 3.14
     - _TextureBlend: 0.672
-    - _TextureDistortion: 1
+    - _TextureDistortion: 0.208
     - _Transparency: 0.392
     - _TransparencySpeed: 1
     - _TransparencyStrength: 1
