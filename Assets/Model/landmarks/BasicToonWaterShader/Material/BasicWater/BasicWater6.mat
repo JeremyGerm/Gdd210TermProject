@@ -61,7 +61,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 95b743d67fa5e06479e5fd19a23f9246, type: 3}
-        m_Scale: {x: 10, y: 10}
+        m_Scale: {x: 4.6, y: 8.13}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
         m_Texture: {fileID: 0}
@@ -111,12 +111,12 @@ Material:
     - _FoamAmount: 1
     - _FoamBubbleScale: 5
     - _FoamBubbleSpeed: 0.2
-    - _FoamCutoff: 0.52
+    - _FoamCutoff: 0.061
     - _FoamEdgeBlend: 1
     - _FoamLineWidth: 0.1
-    - _FoamNoiseScale: 1.99
+    - _FoamNoiseScale: 0.2
     - _FoamSoftness: 0.05
-    - _FoamSpeed: 2.89
+    - _FoamSpeed: 0.7
     - _FoamWidth: 0.1
     - _GlossMapScale: 1
     - _Glossiness: 0.968
@@ -153,7 +153,7 @@ Material:
     - _TextureDistortion: 1
     - _Transparency: 0.392
     - _TransparencySpeed: 1
-    - _TransparencyStrength: 0.75
+    - _TransparencyStrength: 1
     - _UVSec: 0
     - _WaveAmount: 1
     - _WaveAmplitude: 0.1
@@ -164,7 +164,7 @@ Material:
     - _WaveLength: 1.54
     - _WaveNormalStrength: 0.376
     - _WaveSpeed: 0.4
-    - _WaveStrength: 0.1
+    - _WaveStrength: 0
     - _ZWrite: 1
     m_Colors:
     - _Color: {r: 0.13416697, g: 0.48036894, b: 0.6320754, a: 1}
@@ -186,3 +186,4 @@ Material:
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
     - _TextureColor: {r: 0, g: 0.9622642, b: 0.8954403, a: 1}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1
